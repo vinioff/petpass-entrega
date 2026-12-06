@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/roxo_base"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/petpass_gutter">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="@dimen/petpass_form_width">
+
+            <ImageView
+                android:id="@+id/imgLogo"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="20dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/petpass_marca" />
+
+            <TextView style="@style/PetPass.Titulo" android:text="Entrar no Pet Pass" />
+
+            <TextView style="@style/PetPass.Rotulo"
+                android:labelFor="@+id/edtEmailLogin" android:text="E-mail" />
+            <EditText
+                android:id="@id/edtEmailLogin"
+                style="@style/PetPass.Campo"
+                android:inputType="textEmailAddress"
+                android:hint="voce@exemplo.com"
+                android:autofillHints="emailAddress" />
+
+            <TextView style="@style/PetPass.Rotulo"
+                android:labelFor="@+id/edtSenhaLogin" android:text="Senha" />
+            <EditText
+                android:id="@id/edtSenhaLogin"
+                style="@style/PetPass.Campo"
+                android:inputType="textPassword"
+                android:autofillHints="password" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEntrar"
+                style="@style/PetPass.Botao"
+                android:text="Entrar" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/txtIrParaCadastro"
+                style="@style/PetPass.Botao.Secundario"
+                android:text="Criar conta" />
+
+            <TextView
+                android:id="@+id/txtStatusLogin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@color/lilas_claro"
+                android:visibility="gone" />
+
+
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

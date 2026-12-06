@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/PetPass.PaginaRolavel">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/petpass_gutter">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="@dimen/petpass_form_width">
+
+            <TextView
+                style="@style/PetPass.Titulo"
+                android:text="Painel administrativo" />
+
+            <LinearLayout
+                style="@style/PetPass.Cartao">
+
+                <TextView
+                    style="@style/PetPass.Subtitulo"
+                    android:text="Visão geral" />
+
+                <TextView
+                    android:id="@+id/txtRelatorioAdmin"
+                    style="@style/PetPass.Dado"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/txtEstadoRelatorio"
+                    style="@style/PetPass.Estado"
+                    android:text="Carregando métricas…" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAtualizarAdmin"
+                    style="@style/PetPass.Botao.Secundario"
+                    android:text="Atualizar resumo" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/PetPass.Cartao">
+
+                <TextView
+                    style="@style/PetPass.Subtitulo"
+                    android:text="Gerenciar acesso" />
+
+                <TextView
+                    style="@style/PetPass.Rotulo"
+                    android:text="E-mail da conta"
+                    android:labelFor="@+id/edtEmailBanir" />
+                <EditText
+                    android:id="@id/edtEmailBanir"
+                    style="@style/PetPass.Campo"
+                    android:hint="Ex.: nome@exemplo.com"
+                    android:inputType="textEmailAddress" />
+
+                <TextView
+                    android:id="@+id/txtErroEmailAdmin"
+                    style="@style/PetPass.ErroCampo" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnConsultarAdmin"
+                    style="@style/PetPass.Botao"
+                    android:text="Consultar conta" />
+
+                <TextView
+                    android:id="@+id/txtEstadoContaAdmin"
+                    style="@style/PetPass.Estado"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cartaoContaAdmin"
+                style="@style/PetPass.Cartao"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/txtContaAdmin"
+                    style="@style/PetPass.Subtitulo" />
+
+                <TextView
+                    android:id="@+id/txtSituacaoContaAdmin"
+                    style="@style/PetPass.Selo" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnBanirUsuario"
+                    style="@style/PetPass.Botao.Perigo"
+                    android:text="Suspender acesso" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSairAdmin"
+                style="@style/PetPass.Botao.Secundario"
+                android:text="Sair da conta" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

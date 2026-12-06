@@ -1,0 +1,131 @@
+x-logging: &rotacao
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: postgis/postgis:16-3.5-alpine
+    restart: unless-stopped
+    logging: *rotacao
+    environment:
+      DB_ADMIN_PASSWORD_FILE: ${DB_ADMIN_PASSWORD_FILE:+/run/secrets/admin}
+      DB_MIGRATION_PASSWORD_FILE: ${DB_MIGRATION_PASSWORD_FILE:+/run/secrets/migration}
+      DB_PASSWORD_FILE: ${DB_PASSWORD_FILE:+/run/secrets/app}
+      POSTGRES_DB: petpass
+      POSTGRES_USER: petpass
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:-}
+      DB_MIGRATION_PASSWORD: ${DB_MIGRATION_PASSWORD:-}
+      DB_PASSWORD: ${DB_PASSWORD:-}
+    entrypoint: ["/bin/sh", "/opt/db-start.sh"]
+    secrets: [admin, migration, app]
+    volumes:
+      - ./deploy/db-start.sh:/opt/db-start.sh:ro
+      - postgres-data:/var/lib/postgresql/data
+      - ./deploy/banco-init.sh:/docker-entrypoint-initdb.d/90-petpass.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U petpass -d petpass"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [dados]
+
+  api:
+    build: ./petpass-api
+    secrets: [migration, app]
+    stop_grace_period: 40s
+    restart: unless-stopped
+    logging: *rotacao
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:?Defina FIREBASE_PROJECT_ID no .env}
+      DB_PASSWORD_FILE: ${DB_PASSWORD_FILE:+/run/secrets/app}
+      DB_MIGRATION_PASSWORD_FILE: ${DB_MIGRATION_PASSWORD_FILE:+/run/secrets/migration}
+      PAGAMENTO_MODO: ${PAGAMENTO_MODO:-desligado}
+      DEMONSTRACAO: ${DEMONSTRACAO:-false}
+      DB_URL: jdbc:postgresql://db:5432/petpass?logServerErrorDetail=false
+      DB_USER: petpass_app
+      SPRING_FLYWAY_URL: jdbc:postgresql://db:5432/petpass?logServerErrorDetail=false
+      SPRING_FLYWAY_USER: petpass_migrator
+      SPRING_FLYWAY_PASSWORD: ${DB_MIGRATION_PASSWORD:-}
+      NOMINATIM_CONTACT: ${NOMINATIM_CONTACT:-}
+      ADMIN_FIREBASE_UID: ${ADMIN_FIREBASE_UID:-}
+      DEMO_TUTOR_UID: ${DEMO_TUTOR_UID:-}
+      DEMO_TUTOR_EMAIL: ${DEMO_TUTOR_EMAIL:-}
+      DEMO_LOJISTA_UID: ${DEMO_LOJISTA_UID:-}
+      DEMO_LOJISTA_EMAIL: ${DEMO_LOJISTA_EMAIL:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      DB_PASSWORD: ${DB_PASSWORD:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+    healthcheck:
+      test: ["CMD", "wget", "-Y", "off", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 60s
+    networks: [web, dados]
+
+  chat:
+    build: ./petpass-chat
+    secrets: [groq]
+    restart: unless-stopped
+    logging: *rotacao
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      CHATBOT_ENABLED: ${CHATBOT_ENABLED:-true}
+      CHAT_DAILY_LIMIT: ${CHAT_DAILY_LIMIT:-1000}
+      GROQ_API_KEY_FILE: ${GROQ_API_KEY_FILE:+/run/secrets/groq}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      PETPASS_API_URL: http://api:8080
+      PETPASS_DB: /data/petpass.db
+    volumes:
+      - chat-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks: [web]
+
+  portal:
+    build: ./petpass-portal
+    restart: unless-stopped
+    logging: *rotacao
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${PETPASS_BIND_ADDRESS:-127.0.0.1}:${PETPASS_PORT:-3000}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-Y", "off", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks: [web]
+
+networks:
+  web:
+  dados:
+    internal: true
+
+volumes:
+  postgres-data:
+  chat-data:
+
+secrets:
+  admin:
+    file: ${DB_ADMIN_PASSWORD_FILE:-./deploy/sem-segredo}
+  migration:
+    file: ${DB_MIGRATION_PASSWORD_FILE:-./deploy/sem-segredo}
+  app:
+    file: ${DB_PASSWORD_FILE:-./deploy/sem-segredo}
+  groq:
+    file: ${GROQ_API_KEY_FILE:-./deploy/sem-segredo}

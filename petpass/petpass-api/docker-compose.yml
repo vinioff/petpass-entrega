@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4   # PostgreSQL 16 + PostGIS (busca geolocalizada de parceiros)
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina a senha local do banco}
+      POSTGRES_DB: ${POSTGRES_DB:-petpass}
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - ./data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:?Defina a senha local do pgAdmin}
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@example.test}
+    ports:
+      - '127.0.0.1:15432:80'
+    depends_on:
+      - db

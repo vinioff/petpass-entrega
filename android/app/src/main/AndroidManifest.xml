@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="PetPass"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="${petpassCleartextTraffic}"
+        android:theme="@style/Theme.PetPass">
+
+        <activity
+            android:name=".LoginActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".CadastroTutorActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".CadastroPetActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".HomeActivity" />
+        <activity android:name=".PlanosActivity" />
+        <activity android:name=".PagamentoActivity" />
+        <activity android:name=".BuscaPetshopsActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".AgendamentoActivity" />
+        <activity android:name=".PerfilTutorActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".LeitorQrCheckinActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".voucher.VoucherActivity" android:exported="false" />
+        <activity android:name=".AdminActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".GerentePetshopActivity" />
+
+    </application>
+
+</manifest>

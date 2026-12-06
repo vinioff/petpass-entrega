@@ -1,0 +1,87 @@
+/* Pet Pass: assistente virtual (widget de chat). Tudo sob #ppc para não conflitar com o CSS do portal. */
+#ppc {
+  --ppc-noite: var(--night, #1A0133);
+  --ppc-ouro: var(--gold, #F3A812);
+  --ppc-roxo: #32035D;
+  --ppc-fundo: #f3ecfa;
+  --ppc-texto: #231530;
+  font-family: "Nunito", system-ui, sans-serif;
+}
+#ppc *, #ppc *::before, #ppc *::after { box-sizing: border-box; }
+
+#ppc .ppc-botao {
+  position: fixed; z-index: 2000;               /* acima dos controles do mapa (Leaflet usa até 1000) */
+  right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  width: 60px; height: 60px; padding: 0; border-radius: 50%;
+  border: 2px solid var(--ppc-noite); cursor: pointer; font-size: 28px; line-height: 1;
+  background: var(--ppc-ouro); color: var(--ppc-texto); box-shadow: 0 6px 18px rgba(0, 0, 0, .4);
+}
+#ppc .ppc-botao:hover { filter: brightness(1.06); }
+#ppc .ppc-botao:focus-visible, #ppc .ppc-fechar:focus-visible, #ppc .ppc-enviar:focus-visible,
+#ppc .ppc-input:focus-visible, #ppc .ppc-acao:focus-visible { outline: 3px solid var(--ppc-ouro); outline-offset: 2px; }
+
+#ppc .ppc-badge {
+  display: none; position: absolute; top: -8px; right: -8px;
+  min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px;
+  background: #e5112a; color: #fff; text-align: center; font: 800 .85rem/26px "Nunito", system-ui, sans-serif;
+}
+#ppc .ppc-badge.ppc-visivel { display: block; }
+#ppc .ppc-badge.ppc-pulo { animation: ppc-pop .45s ease-out; }
+@keyframes ppc-pop { 0% { transform: scale(.4); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+
+#ppc .ppc-janela {
+  position: fixed; z-index: 2000; right: 20px; bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  width: min(380px, calc(100vw - 24px)); height: min(560px, calc(100dvh - 120px));
+  display: none; flex-direction: column; overflow: hidden;
+  background: #fff; color: var(--ppc-texto); border-radius: 18px; box-shadow: 0 14px 40px rgba(0, 0, 0, .5);
+}
+#ppc .ppc-janela.ppc-aberta { display: flex; }
+
+#ppc .ppc-topo {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 14px 16px; background: var(--ppc-noite); color: #fff;
+}
+#ppc .ppc-topo strong { display: block; font-size: 1.05rem; }
+#ppc .ppc-topo small { display: block; opacity: .75; font-weight: 400; }
+#ppc .ppc-fechar { background: none; border: 0; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; padding: 4px 8px; }
+
+#ppc .ppc-mensagens {
+  flex: 1; overflow-y: auto; padding: 16px; background: var(--ppc-fundo);
+  display: flex; flex-direction: column; gap: 8px;
+}
+#ppc .ppc-msg { max-width: 86%; padding: 10px 13px; border-radius: 14px; line-height: 1.45; font-size: .95rem; overflow-wrap: anywhere; }
+#ppc .ppc-bot { background: #fff; align-self: flex-start; border-bottom-left-radius: 4px; }
+#ppc .ppc-user { background: var(--ppc-roxo); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+#ppc .ppc-aviso { background: #fff8e8; border: 1px solid #f2d8a0; }
+#ppc .ppc-erro { background: #fde8e8; color: #7a1a1a; align-self: flex-start; }
+#ppc .ppc-digitando { align-self: flex-start; color: #6b5a7b; font-size: .85rem; font-style: italic; }
+#ppc .ppc-etiqueta {
+  align-self: flex-start; font-size: .78rem; color: var(--ppc-roxo);
+  background: rgba(50, 3, 93, .08); padding: 3px 10px; border-radius: 10px;
+}
+#ppc .ppc-etiqueta.ppc-lembrete { color: #7a4a00; background: #fff1d6; }
+
+#ppc .ppc-acoes { align-self: flex-start; display: flex; flex-wrap: wrap; gap: 6px; }
+#ppc .ppc-acao {
+  padding: 7px 12px; border-radius: 999px; cursor: pointer; font: 700 .85rem "Nunito", system-ui, sans-serif;
+  background: #fff; color: var(--ppc-roxo); border: 2px solid var(--ppc-roxo);
+}
+#ppc .ppc-acao:hover { background: var(--ppc-roxo); color: #fff; }
+
+#ppc .ppc-form { display: flex; gap: 8px; padding: 12px; background: #fff; border-top: 1px solid #e3daf0; }
+#ppc .ppc-input {
+  flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid #cfc2e0; border-radius: 10px;
+  font: inherit; font-size: 16px; color: var(--ppc-texto); background: #fff;   /* 16px evita o zoom do iOS */
+}
+#ppc .ppc-enviar {
+  padding: 0 16px; border: 0; border-radius: 10px; cursor: pointer;
+  background: var(--ppc-ouro); color: var(--ppc-texto); font: 800 1rem "Nunito", system-ui, sans-serif;
+}
+#ppc .ppc-enviar:disabled { opacity: .5; cursor: not-allowed; }
+
+@media (max-width: 480px) {
+  #ppc .ppc-botao { right: 14px; }
+  #ppc .ppc-janela { right: 12px; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { #ppc .ppc-badge.ppc-pulo { animation: none; } }
+@media print { #ppc { display: none; } }

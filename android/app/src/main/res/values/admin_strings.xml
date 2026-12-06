@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="relatorio_admin">Usuários cadastrados: %1$d\nLojas parceiras: %2$d\nAgendamentos registrados: %3$d</string>
+    <string name="confirma_suspensao">As contas com o e-mail %1$s terão o acesso ao app suspenso.</string>
+    <string name="contas_suspensas_admin">%1$d de %2$d contas com acesso suspenso</string>
+</resources>

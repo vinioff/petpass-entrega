@@ -1,0 +1,7 @@
+# Perfil de desenvolvimento: ativa dados de exemplo (parceiros fictícios)
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/dev
+    out-of-order: true     # aceita migrações novas com número menor que o V900 já aplicado
+  jpa:
+    show-sql: false

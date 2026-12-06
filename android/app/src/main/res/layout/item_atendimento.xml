@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/PetPass.Cartao">
+
+    <TextView
+        android:id="@+id/txtPetAtendimento"
+        style="@style/PetPass.Subtitulo" />
+
+    <TextView
+        android:id="@+id/txtServicoAtendimento"
+        style="@style/PetPass.Dado" />
+
+    <TextView
+        android:id="@+id/txtLojaAtendimento"
+        style="@style/PetPass.Apoio" />
+
+    <TextView
+        android:id="@+id/txtHorarioAtendimento"
+        style="@style/PetPass.Apoio" />
+
+    <TextView
+        android:id="@+id/txtStatusAtendimento"
+        style="@style/PetPass.Selo" />
+</LinearLayout>

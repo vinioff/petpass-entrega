@@ -1,0 +1,53 @@
+Pet Pass: design e portal
+=========================
+index.html              -> página de design (cores, letras e telas) com botão para o protótipo
+portal/index.html       -> portal web (abre em /portal/)
+portal/firebase-config.js -> SEUS dados do Firebase (preencher; veja abaixo)
+portal/firebase-sdk.js  -> carrega o SDK do Firebase (só Auth) da CDN oficial
+portal/auth.js          -> login, cadastro, esqueci a senha, sair e proteção das telas
+portal/api.js           -> chamadas à API (com o token do login): planos e perfil da loja
+portal/portal.css       -> estilos das telas novas
+
+1) Rodar o portal
+   Na pasta petpass (onde está compose.yaml), execute docker compose up -d --build --wait.
+   Abra http://localhost:3000/portal/#cadastro. O Nginx encaminha /v1 para a API.
+   Se estiver servindo os arquivos com Python, npx ou IntelliJ, suba a API à parte
+   conforme o passo 3. Esse modo usa http://localhost:8080 como origem da API por padrão.
+
+2) Ligar o Firebase (o MESMO projeto do aplicativo)
+   a) Console do Firebase > Authentication > Método de login > ativar "E-mail/senha".
+   b) Configurações do projeto > Seus apps > adicionar app Web (</>) e copiar a configuração.
+   c) Colar apiKey, authDomain, projectId e appId em portal/firebase-config.js.
+      Esses valores NÃO são segredo. Nunca coloque aqui a "conta de serviço" (arquivo JSON).
+   d) Se o console mostrar outra versão do SDK no trecho de código, troque o número da versão
+      em portal/firebase-sdk.js (as duas linhas de import).
+
+3) Subir a API separadamente para desenvolver fora do Compose (ver readme do petpass-api):
+       env FIREBASE_PROJECT_ID=seu-project-id SPRING_PROFILES_ACTIVE=dev ./mvnw spring-boot:run
+
+Como funciona
+   - Cadastro: cria a conta no Firebase e registra o perfil escolhido no Pet Pass.
+     Lojas ficam em análise até a aprovação.
+   - Entrar: confere e-mail e senha no Firebase e busca o seu cadastro na API.
+   - O portal atende tutores e lojistas. O tutor pode criar uma conta ou usar a conta do app.
+   - Sem login, só #login, #cadastro e #termos abrem. Enquanto firebase-config.js não for
+     preenchido, o portal continua navegável com os dados de exemplo, e o login avisa o que falta.
+
+Ajustes
+   - Outro endereço para a API: antes do api.js, defina window.PETPASS_API_URL.
+   - A API só aceita, em desenvolvimento, as portas 3000, 5173, 5500, 8000 e 63342.
+     Outra porta: defina CORS_ORIGINS na API.
+
+Como publicar: no Vercel, "Add New > Project", envie esta pasta. Framework Preset "Other",
+sem Build Command e sem Output Directory. Depois, no Firebase (Authentication > Configurações >
+Domínios autorizados), adicione o domínio publicado.
+
+---
+Atualização (check-in ligado à API)
+- A tela "Check-in" agora usa a API de verdade: gera o QR + código de 5 dígitos
+  (POST /v1/estabelecimento/check-ins), consulta a cada 2 s se o tutor leu
+  (GET /v1/estabelecimento/check-ins/{id}) e mostra tutor, plano e vouchers restantes.
+- Cancelar check-in e sair da tela com o QR ainda valendo também avisam a API.
+- O botão "Simular leitura do tutor" foi removido.
+- Precisa da API com a migração V5 e de uma loja ATIVA (ver LEIA-ME.md do pacote Docker ou o readme da API).
+- Início, Parceiros e Relatórios continuam com dados de exemplo.

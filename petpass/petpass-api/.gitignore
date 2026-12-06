@@ -1,0 +1,36 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IDEs ###
+.idea
+*.iml
+.vscode/
+.classpath
+.project
+.settings
+
+### Banco local e segredos ###
+/data
+/data2
+.env
+*-firebase-adminsdk-*.json
+
+### Logs de crash da JVM ###
+hs_err_pid*.log
+replay_pid*.log
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.dump
+*.db*
+serviceAccount*.json
+**/serviceAccount*.json
+__pycache__/
+.pytest_cache/
+target/

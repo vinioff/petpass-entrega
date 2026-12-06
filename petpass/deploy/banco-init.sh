@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
+  -v "migration_password=$DB_MIGRATION_PASSWORD" -v "app_password=$DB_PASSWORD" <<'SQL'
+CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE ROLE petpass_migrator LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'migration_password';
+CREATE ROLE petpass_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'app_password';
+GRANT CONNECT ON DATABASE petpass TO petpass_migrator, petpass_app;
+GRANT USAGE, CREATE ON SCHEMA public TO petpass_migrator;
+GRANT USAGE ON SCHEMA public TO petpass_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE petpass_migrator IN SCHEMA public
+    GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO petpass_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE petpass_migrator IN SCHEMA public
+    GRANT USAGE, SELECT ON SEQUENCES TO petpass_app;
+SQL

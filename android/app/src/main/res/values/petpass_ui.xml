@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="petpass_gutter">20dp</dimen>
+    <dimen name="petpass_form_width">440dp</dimen>
+    <dimen name="petpass_control_height">52dp</dimen>
+    <dimen name="petpass_radius">12dp</dimen>
+    <color name="petpass_borda">#A582BB</color>
+    <color name="petpass_erro">#FFB3B3</color>
+
+    <style name="PetPass.Titulo" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:accessibilityHeading">true</item>
+        <item name="android:textColor">@color/branco_suave</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_marginBottom">16dp</item>
+    </style>
+
+    <style name="PetPass.Rotulo" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:layout_marginBottom">5dp</item>
+        <item name="android:textColor">@color/branco_suave</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="PetPass.Campo" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/petpass_control_height</item>
+        <item name="android:background">@drawable/petpass_campo</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:paddingVertical">10dp</item>
+        <item name="android:textColor">@color/branco_suave</item>
+        <item name="android:textColorHint">@color/lilas_claro</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="PetPass.ErroCampo" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:accessibilityLiveRegion">polite</item>
+        <item name="android:textColor">@color/petpass_erro</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="PetPass.Botao" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/petpass_control_height</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:insetTop">2dp</item>
+        <item name="android:insetBottom">2dp</item>
+        <item name="cornerRadius">@dimen/petpass_radius</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:textColor">@color/roxo_profundo_bg</item>
+        <item name="backgroundTint">@color/petpass_acao</item>
+    </style>
+
+    <style name="PetPass.Botao.Secundario" parent="PetPass.Botao">
+        <item name="android:textColor">@color/branco_suave</item>
+        <item name="backgroundTint">@color/roxo_escuro_card</item>
+        <item name="strokeColor">@color/petpass_borda</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/lilas_claro</item>
+    </style>
+</resources>

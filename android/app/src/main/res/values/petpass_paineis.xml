@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="petpass_espaco">12dp</dimen>
+    <dimen name="petpass_cartao_padding">16dp</dimen>
+    <dimen name="petpass_borda_botao">1dp</dimen>
+
+    <style name="PetPass.Painel" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">@dimen/petpass_gutter</item>
+    </style>
+
+    <style name="PetPass.PaginaPainel" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:fitsSystemWindows">true</item>
+        <item name="android:background">@color/roxo_base</item>
+    </style>
+
+    <style name="PetPass.PaginaRolavel" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:fitsSystemWindows">true</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:fillViewport">true</item>
+        <item name="android:background">@color/roxo_base</item>
+    </style>
+
+    <style name="PetPass.Cartao" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">@dimen/petpass_cartao_padding</item>
+        <item name="android:layout_marginBottom">@dimen/petpass_espaco</item>
+        <item name="android:background">@drawable/bg_card_petpass</item>
+    </style>
+
+    <style name="PetPass.Lista" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginTop">@dimen/petpass_espaco</item>
+    </style>
+
+    <style name="PetPass.Dado" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/branco_suave</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="PetPass.Subtitulo" parent="PetPass.Dado">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+
+    <style name="PetPass.Apoio" parent="PetPass.Dado">
+        <item name="android:textColor">@color/lilas_claro</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="PetPass.Estado" parent="PetPass.Apoio">
+        <item name="android:layout_marginTop">@dimen/petpass_espaco</item>
+        <item name="android:accessibilityLiveRegion">polite</item>
+    </style>
+
+    <style name="PetPass.Selo" parent="PetPass.Apoio">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/petpass_espaco</item>
+        <item name="android:textColor">@color/amarelo_luz</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="PetPass.Seletor" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/petpass_control_height</item>
+        <item name="android:spinnerMode">dropdown</item>
+        <item name="android:background">@drawable/petpass_seletor</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">42dp</item>
+        <item name="android:popupBackground">@drawable/petpass_campo</item>
+    </style>
+
+    <style name="PetPass.Dialogo" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="colorSurface">@color/roxo_escuro_card</item>
+        <item name="colorOnSurface">@color/branco_suave</item>
+        <item name="colorPrimary">@color/amarelo_luz</item>
+        <item name="android:textColorPrimary">@color/branco_suave</item>
+        <item name="android:textColorSecondary">@color/lilas_claro</item>
+    </style>
+
+    <style name="PetPass.Botao.Perigo" parent="PetPass.Botao.Secundario">
+        <item name="android:textColor">@color/petpass_erro</item>
+        <item name="strokeColor">@color/petpass_erro</item>
+    </style>
+</resources>

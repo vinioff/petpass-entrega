@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="checkin_scan_prompt">Aponte para o QR Code do Pet Shop</string>
+    <string name="checkin_scan_cancelled">Leitura cancelada.</string>
+    <string name="checkin_camera_unavailable">Câmera indisponível. Digite o código.</string>
+    <string name="checkin_camera_denied">Permissão de câmera negada. Digite o código ou permita o uso da câmera nas configurações do app.</string>
+
+    <string name="voucher_title">Resgatar voucher</string>
+    <string name="voucher_scan">Ler QR</string>
+    <string name="voucher_scan_prompt">Aponte a câmera para o QR do voucher</string>
+    <string name="voucher_manual">Digitar código</string>
+    <string name="voucher_code_hint">Código de cinco dígitos</string>
+    <string name="voucher_review">Revisar código</string>
+    <string name="voucher_code_preview">Código do voucher: %1$s</string>
+    <string name="voucher_qr_preview">QR do voucher: %1$s</string>
+    <string name="voucher_confirm">Confirmar resgate</string>
+    <string name="voucher_another">Ler outro código</string>
+    <string name="voucher_retry">Tentar novamente</string>
+    <string name="voucher_sending">Confirmando resgate…</string>
+    <string name="voucher_success">Voucher resgatado</string>
+    <string name="voucher_receipt_repeated">Este resgate já foi confirmado</string>
+    <string name="voucher_receipt_cancelled">Este atendimento foi cancelado</string>
+    <string name="voucher_receipt_details">Loja: %1$s\nServiço: %2$s\nCota restante: %3$d</string>
+    <string name="voucher_invalid_qr">Use um QR de voucher gerado pelo estabelecimento no portal Pet Pass.</string>
+    <string name="voucher_invalid_manual">Digite exatamente cinco dígitos.</string>
+    <string name="voucher_invalid_code">Código inválido. Confira os dígitos ou peça outro ao estabelecimento.</string>
+    <string name="voucher_expired">O voucher expirou. Peça um novo ao estabelecimento.</string>
+    <string name="voucher_cancelled">O estabelecimento cancelou este voucher. Peça um novo.</string>
+    <string name="voucher_used">Este voucher já foi utilizado. Peça outro ao estabelecimento.</string>
+    <string name="voucher_subscription_required">Ative ou regularize sua assinatura no portal Pet Pass para usar vouchers.</string>
+    <string name="voucher_service_not_included">Este serviço está fora do seu plano. Confira a cobertura no portal.</string>
+    <string name="voucher_quota_exhausted">Sua cota de vouchers deste mês acabou. Confira sua assinatura no portal.</string>
+    <string name="voucher_plan_not_found">O plano da sua assinatura não foi encontrado. Confira sua assinatura no portal.</string>
+    <string name="voucher_merchant_not_active">Este estabelecimento está inativo no portal.</string>
+    <string name="voucher_registration_required">Conclua seu cadastro como tutor no portal Pet Pass com a mesma conta.</string>
+    <string name="voucher_forbidden_role">Entre no app com uma conta cadastrada como tutor no portal Pet Pass.</string>
+    <string name="voucher_account_not_active">Sua conta de tutor está inativa. Confira seu cadastro no portal Pet Pass.</string>
+    <string name="voucher_terms_required">Entre no portal Pet Pass e aceite a versão atual dos termos.</string>
+    <string name="voucher_session_expired">Sessão expirada. Volte à Home, saia da conta e entre novamente.</string>
+    <string name="voucher_rate_limited">Muitas tentativas. Aguarde um minuto e tente novamente.</string>
+    <string name="voucher_access_denied">O portal bloqueou o resgate. Confira o cadastro e o aceite dos termos.</string>
+    <string name="voucher_network_error">Não foi possível consultar o portal. Confira a conexão e tente novamente.</string>
+    <string name="voucher_invalid_response">O portal retornou dados de conta incompletos. Tente novamente.</string>
+    <string name="voucher_api_not_configured">O endereço do portal não foi configurado nesta versão do app.</string>
+    <string name="voucher_uncertain">Não recebemos a confirmação do portal. Confira a conexão e tente novamente com o mesmo código.</string>
+    <string name="voucher_request_failed">O portal não conseguiu processar o resgate. Tente novamente.</string>
+</resources>

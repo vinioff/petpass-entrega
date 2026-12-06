@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="resumo_agendamento">Loja: %1$s\nServiço: %2$s\nPet: %3$s\nData e horário: %4$s</string>
+</resources>

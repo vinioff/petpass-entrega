@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/voucherRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/roxo_base"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="top"
+        android:orientation="vertical"
+        android:padding="@dimen/petpass_gutter">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:accessibilityHeading="true"
+            android:text="@string/voucher_title"
+            android:textColor="@color/branco_suave"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/voucherEntry"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.button.MaterialButton
+                style="@style/PetPass.Botao.Secundario"
+                android:id="@+id/voucherScan"
+                android:text="@string/voucher_scan" />
+
+            <com.google.android.material.button.MaterialButton
+                style="@style/PetPass.Botao.Secundario"
+                android:id="@+id/voucherManual"
+                android:text="@string/voucher_manual" />
+
+            <LinearLayout
+                android:id="@+id/voucherManualEntry"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView style="@style/PetPass.Rotulo"
+                    android:labelFor="@+id/voucherCode"
+                    android:text="@string/voucher_code_hint" />
+
+                <EditText
+                    android:id="@+id/voucherCode"
+                    style="@style/PetPass.Campo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/petpass_campo"
+                    android:hint="Ex.: 01234"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLines="1"
+                    android:minHeight="48dp"
+                    android:padding="12dp"
+                    android:textColor="@color/branco_suave"
+                    android:textColorHint="@color/lilas_claro" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/PetPass.Botao"
+                    android:id="@+id/voucherReviewManual"
+                    android:text="@string/voucher_review" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/voucherReview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/voucherPreview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@color/branco_suave"
+                android:textSize="20sp" />
+
+            <com.google.android.material.button.MaterialButton
+                style="@style/PetPass.Botao"
+                android:id="@+id/voucherConfirm"
+                android:text="@string/voucher_confirm" />
+
+            <com.google.android.material.button.MaterialButton
+                style="@style/PetPass.Botao.Secundario"
+                android:id="@+id/voucherAnother"
+                android:text="@string/voucher_another" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/voucherMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:accessibilityLiveRegion="polite"
+            android:textColor="@color/lilas_claro"
+            android:textSize="16sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

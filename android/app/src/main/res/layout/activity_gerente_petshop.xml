@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/PetPass.PaginaPainel">
+
+    <LinearLayout style="@style/PetPass.Painel">
+
+        <TextView
+            style="@style/PetPass.Titulo"
+            android:text="Painel do gerente" />
+
+        <TextView
+            style="@style/PetPass.Subtitulo"
+            android:text="Atendimentos" />
+
+        <TextView
+            android:id="@+id/txtEstadoGerente"
+            style="@style/PetPass.Estado"
+            android:text="Carregando atendimentos…" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAtualizarGerente"
+            style="@style/PetPass.Botao"
+            android:text="Atualizar atendimentos" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAtendimentosGerente"
+            style="@style/PetPass.Lista" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSairGerente"
+            style="@style/PetPass.Botao.Secundario"
+            android:text="Sair da conta" />
+    </LinearLayout>
+</FrameLayout>

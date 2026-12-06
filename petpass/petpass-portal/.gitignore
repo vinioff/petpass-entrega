@@ -1,0 +1,13 @@
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.dump
+*.db*
+serviceAccount*.json
+**/serviceAccount*.json
+__pycache__/
+.pytest_cache/
+target/

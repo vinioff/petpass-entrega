@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/roxo_base"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/petpass_gutter">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="@dimen/petpass_form_width">
+
+            <TextView style="@style/PetPass.Titulo" android:text="Cadastrar meu pet" />
+
+            <TextView style="@style/PetPass.Rotulo"
+                android:labelFor="@+id/spnEspecie" android:text="Espécie" />
+            <Spinner
+                android:id="@id/spnEspecie"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/petpass_control_height"
+                android:spinnerMode="dropdown"
+                android:background="@drawable/petpass_seletor"
+                android:paddingStart="14dp"
+                android:paddingEnd="42dp"
+                android:popupBackground="@drawable/petpass_campo" />
+
+            <LinearLayout
+                android:id="@+id/grupoEspecieOutro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" android:visibility="gone">
+                <TextView style="@style/PetPass.Rotulo"
+                    android:labelFor="@+id/edtEspecieOutro" android:text="Qual espécie?" />
+                <EditText
+                    android:id="@id/edtEspecieOutro"
+                    style="@style/PetPass.Campo"
+                    android:inputType="textCapSentences"
+                    android:hint="Ex.: coelho" />
+                <TextView
+                    android:id="@+id/erroEspeciePet"
+                    style="@style/PetPass.ErroCampo" />
+
+                <TextView
+                    android:id="@+id/txtAvisoOutros"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:textColor="@color/lilas_claro"
+                    android:text="Outras espécies participam dos descontos e brindes." />
+
+            </LinearLayout>
+
+            <TextView style="@style/PetPass.Rotulo"
+                android:labelFor="@+id/edtNomePet" android:text="Nome do pet" />
+            <EditText
+                android:id="@id/edtNomePet"
+                style="@style/PetPass.Campo"
+                android:inputType="textCapWords"
+                android:hint="Ex.: Luna" />
+            <TextView
+                android:id="@+id/erroNomePet"
+                style="@style/PetPass.ErroCampo" />
+
+            <TextView style="@style/PetPass.Rotulo"
+                android:labelFor="@+id/edtIdadePet" android:text="Idade" />
+            <EditText
+                android:id="@id/edtIdadePet"
+                style="@style/PetPass.Campo"
+                android:inputType="textCapSentences"
+                android:hint="Ex.: 8 meses ou 2 anos" />
+            <TextView
+                android:id="@+id/erroIdadePet"
+                style="@style/PetPass.ErroCampo" />
+
+            <LinearLayout
+                android:id="@+id/grupoRaca"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView style="@style/PetPass.Rotulo"
+                    android:labelFor="@+id/edtRacaPet" android:text="Raça (opcional)" />
+                <EditText
+                    android:id="@id/edtRacaPet"
+                    style="@style/PetPass.Campo"
+                    android:inputType="textCapSentences"
+                    android:hint="Ex.: sem raça definida" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/grupoPorte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView style="@style/PetPass.Rotulo"
+                    android:labelFor="@+id/spnPortePet" android:text="Porte" />
+                <Spinner
+                    android:id="@id/spnPortePet"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/petpass_control_height"
+                    android:spinnerMode="dropdown"
+                    android:background="@drawable/petpass_seletor"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="42dp"
+                    android:popupBackground="@drawable/petpass_campo" />
+
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSalvarPet"
+                style="@style/PetPass.Botao"
+                android:text="Salvar pet" />
+
+            <TextView
+                android:id="@+id/txtErroSalvarPet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@color/petpass_erro"
+                android:visibility="gone" />
+
+
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
