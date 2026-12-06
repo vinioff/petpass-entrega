@@ -28,6 +28,8 @@ A API fica na mesma origem em `/v1/`. Na adesão pelo portal, o tutor escolhe a 
 
 ## Android
 
+O código do app está na [branch `android`](https://github.com/vinioff/petpass-entrega/tree/android). Use um checkout dessa branch para seguir os passos abaixo.
+
 1. Abra `android/` no Android Studio. Para compilar pela linha de comando, use JDK 21 e Android SDK Platform 36, com `ANDROID_HOME` ou `sdk.dir` no arquivo local `android/local.properties`. O app exige Android 13 ou superior (API 33).
 2. No mesmo projeto Firebase usado no portal, registre o aplicativo Android com o pacote `com.petpass.tutor`. Baixe `google-services.json` e coloque-o em `android/app/` na sua máquina. Configure o Firestore e suas regras para os fluxos móveis que o utilizam. Mantenha o arquivo de configuração do app fora dos commits.
 3. A partir da raiz do repositório, rode os testes e gere o APK de depuração.
