@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="PetPass.AvatarPet" parent="">
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <string name="perfil_pet_foto">Foto do pet</string>
+    <string name="perfil_pet_sem_foto">Pet sem foto</string>
+    <string name="perfil_pet_adicionar_foto">Adicionar foto</string>
+    <string name="perfil_pet_trocar_foto">Trocar foto</string>
+    <string name="perfil_pet_remover_foto">Remover foto</string>
+    <string name="perfil_pet_processando">Processando foto…</string>
+    <string name="perfil_pet_erro_leitura">Não foi possível abrir a foto salva.</string>
+    <string name="perfil_pet_erro_salvar">Não foi possível salvar a imagem escolhida.</string>
+    <string name="perfil_pet_erro_remover">Não foi possível remover a foto.</string>
+    <string name="perfil_pet_sem_nome">Pet sem nome</string>
+    <string name="perfil_pet_resumo">%1$s\n%2$s\nPlano: %3$s | Check-ins: %4$d</string>
+</resources>

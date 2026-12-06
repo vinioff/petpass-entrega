@@ -65,6 +65,12 @@
                 android:textColor="@color/branco_suave"
                 android:text="Carregando pets…" />
 
+            <LinearLayout
+                android:id="@+id/listaPerfisPet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAdicionarNovoPet"
                 style="@style/PetPass.Botao.Secundario"

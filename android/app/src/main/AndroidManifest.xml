@@ -36,6 +36,7 @@
         <activity android:name=".BuscaPetshopsActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".AgendamentoActivity" />
         <activity android:name=".PerfilTutorActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".PerfilPetActivity" android:exported="false" />
         <activity android:name=".LeitorQrCheckinActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".voucher.VoucherActivity" android:exported="false" />
         <activity android:name=".AdminActivity" android:windowSoftInputMode="adjustResize" />
